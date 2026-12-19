@@ -1,0 +1,183 @@
+{
+  "nama_aplikasi": "CLICKWISE",
+  "model_terbaik": "SVM (LinearSVC)",
+  "kelas_model": "LinearSVC",
+  "kriteria_pemilihan": "F1-score macro tertinggi pada data uji",
+  "parameter_model": {
+    "C": 0.1,
+    "class_weight": "balanced",
+    "dual": "auto",
+    "fit_intercept": true,
+    "intercept_scaling": 1,
+    "loss": "squared_hinge",
+    "max_iter": 10000,
+    "multi_class": "ovr",
+    "penalty": "l2",
+    "random_state": 42,
+    "tol": 0.0001,
+    "verbose": 0
+  },
+  "C_hasil_cv": {
+    "SVM (LinearSVC)": 0.1,
+    "Logistic Regression": 1
+  },
+  "punya_predict_proba": false,
+  "jenis_skor_prediksi": "skor keputusan decision_function (jarak ke hyperplane, ambang 0; BUKAN probabilitas)",
+  "ukuran_data": {
+    "latih": 11963,
+    "uji": 2991,
+    "jumlah_fitur_final": 15363
+  },
+  "metrik_model_terbaik": {
+    "accuracy": 0.8044132397191575,
+    "macro_avg": {
+      "precision": 0.803878040720146,
+      "recall": 0.7912176180072338,
+      "f1-score": 0.7954532303118759,
+      "support": 2991.0
+    },
+    "weighted_avg": {
+      "precision": 0.8042119327026681,
+      "recall": 0.8044132397191575,
+      "f1-score": 0.8023378381791322,
+      "support": 2991.0
+    },
+    "per_kelas": {
+      "non-clickbait": {
+        "precision": 0.8059542796384902,
+        "recall": 0.8732718894009217,
+        "f1-score": 0.8382637544926735,
+        "support": 1736.0
+      },
+      "clickbait": {
+        "precision": 0.8018018018018018,
+        "recall": 0.7091633466135459,
+        "f1-score": 0.7526427061310782,
+        "support": 1255.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        1516,
+        220
+      ],
+      [
+        365,
+        890
+      ]
+    ],
+    "urutan_confusion_matrix": "baris = aktual, kolom = prediksi, urutan [non-clickbait, clickbait]"
+  },
+  "metrik_semua_model": {
+    "SVM (LinearSVC)": {
+      "accuracy": 0.8044132397191575,
+      "macro_avg": {
+        "precision": 0.803878040720146,
+        "recall": 0.7912176180072338,
+        "f1-score": 0.7954532303118759,
+        "support": 2991.0
+      },
+      "weighted_avg": {
+        "precision": 0.8042119327026681,
+        "recall": 0.8044132397191575,
+        "f1-score": 0.8023378381791322,
+        "support": 2991.0
+      },
+      "per_kelas": {
+        "non-clickbait": {
+          "precision": 0.8059542796384902,
+          "recall": 0.8732718894009217,
+          "f1-score": 0.8382637544926735,
+          "support": 1736.0
+        },
+        "clickbait": {
+          "precision": 0.8018018018018018,
+          "recall": 0.7091633466135459,
+          "f1-score": 0.7526427061310782,
+          "support": 1255.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          1516,
+          220
+        ],
+        [
+          365,
+          890
+        ]
+      ],
+      "urutan_confusion_matrix": "baris = aktual, kolom = prediksi, urutan [non-clickbait, clickbait]"
+    },
+    "Logistic Regression": {
+      "accuracy": 0.8027415580073554,
+      "macro_avg": {
+        "precision": 0.8010260688514304,
+        "recall": 0.7906606293719133,
+        "f1-score": 0.7943265172162046,
+        "support": 2991.0
+      },
+      "weighted_avg": {
+        "precision": 0.8021579622451203,
+        "recall": 0.8027415580073554,
+        "f1-score": 0.8010168223741277,
+        "support": 2991.0
+      },
+      "per_kelas": {
+        "non-clickbait": {
+          "precision": 0.8080645161290323,
+          "recall": 0.8657834101382489,
+          "f1-score": 0.835928809788654,
+          "support": 1736.0
+        },
+        "clickbait": {
+          "precision": 0.7939876215738285,
+          "recall": 0.7155378486055777,
+          "f1-score": 0.7527242246437552,
+          "support": 1255.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          1503,
+          233
+        ],
+        [
+          357,
+          898
+        ]
+      ],
+      "urutan_confusion_matrix": "baris = aktual, kolom = prediksi, urutan [non-clickbait, clickbait]"
+    }
+  },
+  "tabel_perbandingan": [
+    {
+      "Model": "SVM (LinearSVC)",
+      "Accuracy": 0.8044,
+      "Precision (macro)": 0.8039,
+      "Recall (macro)": 0.7912,
+      "F1 (macro)": 0.7955,
+      "Precision (clickbait)": 0.8018,
+      "Recall (clickbait)": 0.7092,
+      "F1 (clickbait)": 0.7526
+    },
+    {
+      "Model": "Logistic Regression",
+      "Accuracy": 0.8027,
+      "Precision (macro)": 0.801,
+      "Recall (macro)": 0.7907,
+      "F1 (macro)": 0.7943,
+      "Precision (clickbait)": 0.794,
+      "Recall (clickbait)": 0.7155,
+      "F1 (clickbait)": 0.7527
+    }
+  ],
+  "selisih_f1_macro_dua_model": 0.0011999999999999789,
+  "dilatih_pada": "2026-12-16 08:34:44",
+  "versi_library": {
+    "python": "3.13.18",
+    "scikit-learn": "1.6.1",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3"
+  }
+}

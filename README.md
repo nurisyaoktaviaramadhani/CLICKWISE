@@ -1,15 +1,3 @@
-
-id,title
-1,"Ternyata Ini Alasan Harga Cabai Melonjak Tajam, Nomor 3 Bikin Kaget!"
-2,Pemerintah Umumkan Kenaikan Upah Minimum Provinsi Tahun Depan
-3,Begini Cara Mudah Hemat Listrik yang Jarang Diketahui
-4,Bank Indonesia Tahan Suku Bunga Acuan pada Rapat Bulanan
-5,Kenapa Artis Ini Mendadak Menghilang? Fakta di Baliknya Mengejutkan
-6,Polisi Tangkap Tiga Tersangka Pencurian Kendaraan Bermotor di Jakarta
-7,"Wow, Inilah Rahasia Awet Muda yang Dipakai Para Selebriti"
-8,Timnas Indonesia Menang 2-0 atas Vietnam di Laga Kualifikasi
-9,
-
 # CLICKWISE
 
 Sistem deteksi **clickbait** pada judul berita berbahasa Indonesia menggunakan **TF-IDF** dan **Support Vector Machine (SVM)**, dengan antarmuka web **Streamlit**.
@@ -102,16 +90,3 @@ python -m backend.batch_prediction input.csv hasil.csv
 
 Proses data, pelatihan, dan evaluasi ada di notebook Google Colab proyek. Setelah melatih ulang, salin seluruh isi folder `model/` hasil notebook ke folder `model/` proyek ini. Tidak ada perubahan kode yang diperlukan.
 # CLICKWISE
-
-# CLICKWISE - dependensi aplikasi
-# PENTING: versi scikit-learn sebaiknya SAMA dengan versi saat model dilatih.
-# Lihat model/model_info.json -> "versi_library" -> "scikit-learn", lalu ganti baris di bawah
-# menjadi mis.  scikit-learn==1.6.1
-streamlit>=1.30
-scikit-learn==1.6.1
-pandas>=2.0
-numpy>=1.24
-scipy>=1.10
-joblib>=1.3
-matplotlib>=3.7
-Sastrawi>=1.0.1
