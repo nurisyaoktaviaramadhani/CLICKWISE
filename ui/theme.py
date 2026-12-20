@@ -36,6 +36,28 @@ _CSS = r"""
 }
 
 /* ---------------------------------------------------------------- dasar */
+/* Tombol buka/tutup sidebar CLICKWISE */
+[data-testid="stSidebarCollapseButton"],
+[data-testid="stSidebarCollapsedControl"] {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    z-index: 999999 !important;
+}
+
+[data-testid="stSidebarCollapseButton"] button,
+[data-testid="stSidebarCollapsedControl"] button {
+    color: #4F6FD6 !important;
+    background: #E4ECFD !important;
+    border-radius: 12px !important;
+}
+
+[data-testid="stSidebarCollapseButton"] button:hover,
+[data-testid="stSidebarCollapsedControl"] button:hover {
+    background: #D1DFFF !important;
+    color: #222C66 !important;
+}
 .stApp{background:var(--bg); font-family:'Nunito',system-ui,sans-serif; color:var(--navy);}
 .stApp p, .stApp label, .stApp li, .stApp input, .stApp textarea, .stApp button{font-family:'Nunito',system-ui,sans-serif;}
 #MainMenu, footer, [data-testid="stToolbar"], [data-testid="stDecoration"], [data-testid="stStatusWidget"]{display:none !important;}
