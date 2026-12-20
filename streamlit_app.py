@@ -21,7 +21,12 @@ from backend.prediction import muat_model, prediksi_judul   # noqa: E402
 from ui import components as C                              # noqa: E402
 from ui.theme import css                                    # noqa: E402
 
-st.set_page_config(page_title="CLICKWISE", page_icon="🔎", layout="wide")
+st.set_page_config(
+    page_title="CLICKWISE",
+    page_icon="🔎",
+    layout="wide",
+    initial_sidebar_state="expanded"
+)
 st.markdown(css(), unsafe_allow_html=True)
 
 CONTOH_JUDUL = {
