@@ -36,9 +36,27 @@ _CSS = r"""
 }
 
 /* ---------------------------------------------------------------- dasar */
-/* Tombol buka/tutup sidebar CLICKWISE */
+.stApp{background:var(--bg); font-family:'Nunito',system-ui,sans-serif; color:var(--navy);}
+.stApp p, .stApp label, .stApp li, .stApp input, .stApp textarea, .stApp button{font-family:'Nunito',system-ui,sans-serif;}
+/* PENTING: jangan sembunyikan [data-testid="stToolbar"] secara utuh. Pada Streamlit versi baru tombol
+   pembuka sidebar (stExpandSidebarButton) ada DI DALAM stToolbar, sehingga ikut hilang. Yang disembunyikan
+   hanya menu/aksi/deploy di kanan atas. */
+#MainMenu, footer, [data-testid="stDecoration"], [data-testid="stStatusWidget"],
+[data-testid="stToolbarActions"], [data-testid="stMainMenu"], [data-testid="stAppDeployButton"], .stDeployButton{display:none !important;}
+header[data-testid="stHeader"]{background:transparent;}
+.block-container{padding-top:1.4rem !important; padding-bottom:4rem; max-width:1320px;}
+h1,h2,h3,h4{color:var(--navy); font-family:'Nunito',sans-serif; letter-spacing:-.01em;}
+::selection{background:#CFE0FF;}
+
+/* ---------------------------------------------------------------- sidebar */
+/* Tombol buka/tutup sidebar CLICKWISE.
+   Nama elemen berbeda antar versi Streamlit:
+   collapsedControl (lama) -> stSidebarCollapsedControl -> stExpandSidebarButton (baru, tombol buka)
+   stSidebarCollapseButton (tombol tutup di dalam sidebar). Semua dicakup agar aman di lokal & Cloud. */
 [data-testid="stSidebarCollapseButton"],
-[data-testid="stSidebarCollapsedControl"] {
+[data-testid="stSidebarCollapsedControl"],
+[data-testid="collapsedControl"],
+[data-testid="stExpandSidebarButton"] {
     display: flex !important;
     visibility: visible !important;
     opacity: 1 !important;
@@ -47,26 +65,23 @@ _CSS = r"""
 }
 
 [data-testid="stSidebarCollapseButton"] button,
-[data-testid="stSidebarCollapsedControl"] button {
+[data-testid="stSidebarCollapsedControl"] button,
+[data-testid="collapsedControl"] button,
+[data-testid="stExpandSidebarButton"],
+[data-testid="stExpandSidebarButton"] button {
     color: #4F6FD6 !important;
     background: #E4ECFD !important;
     border-radius: 12px !important;
 }
 
 [data-testid="stSidebarCollapseButton"] button:hover,
-[data-testid="stSidebarCollapsedControl"] button:hover {
+[data-testid="stSidebarCollapsedControl"] button:hover,
+[data-testid="collapsedControl"] button:hover,
+[data-testid="stExpandSidebarButton"]:hover,
+[data-testid="stExpandSidebarButton"] button:hover {
     background: #D1DFFF !important;
     color: #222C66 !important;
 }
-.stApp{background:var(--bg); font-family:'Nunito',system-ui,sans-serif; color:var(--navy);}
-.stApp p, .stApp label, .stApp li, .stApp input, .stApp textarea, .stApp button{font-family:'Nunito',system-ui,sans-serif;}
-#MainMenu, footer, [data-testid="stToolbar"], [data-testid="stDecoration"], [data-testid="stStatusWidget"]{display:none !important;}
-header[data-testid="stHeader"]{background:transparent;}
-.block-container{padding-top:1.4rem !important; padding-bottom:4rem; max-width:1320px;}
-h1,h2,h3,h4{color:var(--navy); font-family:'Nunito',sans-serif; letter-spacing:-.01em;}
-::selection{background:#CFE0FF;}
-
-/* ---------------------------------------------------------------- sidebar */
 section[data-testid="stSidebar"]{
   background:linear-gradient(180deg,#E2EBFD 0%,#E8EFFE 55%,#DCE6FB 100%);
   border-right:none;
